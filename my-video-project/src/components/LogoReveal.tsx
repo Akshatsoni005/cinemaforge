@@ -1,7 +1,6 @@
 // my-video-project/src/components/LogoReveal.tsx
 import React from 'react';
-import { useCurrentFrame } from '@rendiv/core';
-import { interpolate } from '@rendiv/core';
+import { useFrame, interpolate } from '@rendiv/core';
 
 interface LogoRevealProps {
   startFrame: number;
@@ -9,7 +8,7 @@ interface LogoRevealProps {
 }
 
 export const LogoReveal: React.FC<LogoRevealProps> = ({ startFrame, visibleFrames }) => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
   const endFrame = startFrame + visibleFrames;
 
   const opacity = interpolate(frame, [startFrame, startFrame + 30, endFrame - 30, endFrame], [0, 1, 1, 0], {

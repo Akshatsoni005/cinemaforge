@@ -1,4 +1,4 @@
-import { registerRoot } from '@rendiv/core';
+import { setRootComponent } from '@rendiv/core';
 import { Root } from './Root';
 
-registerRoot(() => Root);
+setRootComponent(() => Root);

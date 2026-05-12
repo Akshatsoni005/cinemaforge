@@ -1,7 +1,6 @@
 // my-video-project/src/components/ParticleField.tsx
 import React from 'react';
-import { useCurrentFrame, useCompositionConfig } from '@rendiv/core';
-import { interpolate } from '@rendiv/core';
+import { useFrame, useCompositionConfig, interpolate } from '@rendiv/core';
 
 interface Particle {
   id: number;
@@ -30,7 +29,7 @@ export const ParticleField: React.FC<ParticleFieldProps> = ({
   startFrame,
   visibleFrames = 150,
 }) => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
   const { fps } = useCompositionConfig();
   const endFrame = startFrame + visibleFrames;
 

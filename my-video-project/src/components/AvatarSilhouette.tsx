@@ -1,7 +1,6 @@
 // my-video-project/src/components/AvatarSilhouette.tsx
 import React from 'react';
-import { useCurrentFrame, useCompositionConfig } from '@rendiv/core';
-import { interpolate } from '@rendiv/core';
+import { useFrame, interpolate } from '@rendiv/core';
 
 interface AvatarSilhouetteProps {
   startFrame: number;
@@ -9,8 +8,8 @@ interface AvatarSilhouetteProps {
 }
 
 export const AvatarSilhouette: React.FC<AvatarSilhouetteProps> = ({ startFrame, visibleFrames }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useCompositionConfig();
+  const frame = useFrame();
+  const fps = 30;
   const endFrame = startFrame + visibleFrames;
 
   const opacity = interpolate(frame, [startFrame, startFrame + 30, endFrame - 30, endFrame], [0, 1, 1, 0], {

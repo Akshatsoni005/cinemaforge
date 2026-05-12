@@ -1,6 +1,6 @@
 // my-video-project/src/Root.tsx
 import React from 'react';
-import { useCurrentFrame } from '@rendiv/core';
+import { useFrame } from '@rendiv/core';
 import { Scene1Opening } from './scenes/Scene1-Opening';
 import { Scene2Philosophy } from './scenes/Scene2-Philosophy';
 import { Scene3Capabilities } from './scenes/Scene3-Capabilities';
@@ -8,7 +8,7 @@ import { Scene4Emotional } from './scenes/Scene4-Emotional';
 import { Scene5Ending } from './scenes/Scene5-Ending';
 
 export const Root: React.FC = () => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
 
   // 30fps * 38s = 1140 frames total
   // Scene 1: 0-150 (5s)

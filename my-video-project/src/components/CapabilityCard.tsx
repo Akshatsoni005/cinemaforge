@@ -1,7 +1,6 @@
 // my-video-project/src/components/CapabilityCard.tsx
 import React from 'react';
-import { useCurrentFrame } from '@rendiv/core';
-import { interpolate } from '@rendiv/core';
+import { useFrame, interpolate } from '@rendiv/core';
 
 interface CapabilityCardProps {
   label: string;
@@ -10,7 +9,7 @@ interface CapabilityCardProps {
 }
 
 export const CapabilityCard: React.FC<CapabilityCardProps> = ({ label, index, startFrame }) => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
   const entryFrame = startFrame + index * 12;
 
   const opacity = interpolate(frame, [entryFrame, entryFrame + 20], [0, 1], {

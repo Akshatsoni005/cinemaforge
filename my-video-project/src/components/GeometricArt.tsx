@@ -1,7 +1,6 @@
 // my-video-project/src/components/GeometricArt.tsx
 import React from 'react';
-import { useCurrentFrame } from '@rendiv/core';
-import { interpolate } from '@rendiv/core';
+import { useFrame, interpolate } from '@rendiv/core';
 
 interface Shape {
   id: number;
@@ -30,7 +29,7 @@ interface GeometricArtProps {
 }
 
 export const GeometricArt: React.FC<GeometricArtProps> = ({ startFrame, visibleFrames }) => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
   const endFrame = startFrame + visibleFrames;
 
   return (

@@ -1,16 +1,12 @@
 // my-video-project/src/scenes/Scene1-Opening.tsx
 import React from 'react';
-import { useCurrentFrame } from '@rendiv/core';
-import { interpolate } from '@rendiv/core';
+import { useFrame } from '@rendiv/core';
 import { AmbientBackground } from '../components/AmbientBackground';
 import { ParticleField } from '../components/ParticleField';
 import { SlideText } from '../components/SlideText';
 
 export const Scene1Opening: React.FC = () => {
-  const frame = useCurrentFrame();
-
-  // Glow appears at frame 0, particles at frame 15
-  const glowVisible = interpolate(frame, [0, 30], [0, 1], { extrapolateLeft: 'clamp' });
+  const frame = useFrame();
 
   return (
     <div style={{ position: 'absolute', inset: 0 }}>

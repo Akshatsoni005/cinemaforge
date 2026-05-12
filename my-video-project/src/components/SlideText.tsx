@@ -1,7 +1,6 @@
 // my-video-project/src/components/SlideText.tsx
 import React from 'react';
-import { useCurrentFrame } from '@rendiv/core';
-import { interpolate, spring } from '@rendiv/core';
+import { useFrame, interpolate } from '@rendiv/core';
 
 interface SlideTextProps {
   text: string;
@@ -26,7 +25,7 @@ export const SlideText: React.FC<SlideTextProps> = ({
   textAlign = 'center',
   className,
 }) => {
-  const frame = useCurrentFrame();
+  const frame = useFrame();
   const endFrame = startFrame + visibleFrames;
 
   const opacity = interpolate(frame, [startFrame, startFrame + 20, endFrame - 20, endFrame], [0, 1, 1, 0], {

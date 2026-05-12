@@ -1,7 +1,6 @@
 // my-video-project/src/components/AmbientBackground.tsx
 import React from 'react';
-import { useCurrentFrame, useCompositionConfig } from '@rendiv/core';
-import { interpolate } from '@rendiv/core';
+import { useFrame } from '@rendiv/core';
 
 interface AmbientBackgroundProps {
   mode: 'black' | 'warm' | 'dark' | 'premium';
@@ -14,8 +13,8 @@ export const AmbientBackground: React.FC<AmbientBackgroundProps> = ({
   showGlow = false,
   glowPosition = { x: 50, y: 50 },
 }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useCompositionConfig();
+  const frame = useFrame();
+  const fps = 30;
   const glowPulse = 0.3 + Math.sin((frame / fps) * 0.8) * 0.15;
 
   const bgGradients: Record<string, string> = {
